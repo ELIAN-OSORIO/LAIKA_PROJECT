@@ -1,0 +1,47 @@
+{
+  "data": [
+    {
+      "id": "ORD-2026-0002",
+      "type": "order",
+      "attributes": {
+        "order_number": "ORD-2026-0002",
+        "status": "in_production",
+        "priority": "high"
+      },
+      "workflow": {
+        "cutting": {
+          "status": "pending",
+          "completed_at": null
+        },
+        "printing": {
+          "status": "pending",
+          "completed_at": null
+        }
+      },
+      "order_items": [
+        {
+          "id": "item-001",
+          "sku": "SHIRT-001",
+          "size": "M",
+          "material": "Algodon",
+          "quantity": 40,
+          "product_snapshot": {
+            "name": "Camisa Blanca Clásica",
+            "thumbnail_url": "/static/img/products/Screenshot_23-2-2026_16931_.jpeg"
+          }
+        },
+        {
+          "id": "item-002",
+          "sku": "PANTS-001",
+          "size": "32",
+          "material": "Denim",
+          "quantity": 25,
+          "product_snapshot": {
+            "name": "Pantalón Denim Azul",
+            "thumbnail_url": "/static/img/products/Screenshot_23-2-2026_16917_.jpeg"
+          }
+        }
+      ]
+    }
+  ]
+}

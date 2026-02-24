@@ -1,0 +1,216 @@
+/* ===================================================== */
+/* =============== NAVBAR ESPACIAL LAIKA =============== */
+/* ===================================================== */
+
+.laika-navbar {
+  height: 70px;
+  backdrop-filter: blur(18px);
+  background: linear-gradient(
+    90deg,
+    rgba(10, 25, 60, 0.85),
+    rgba(25, 30, 80, 0.75),
+    rgba(120, 35, 90, 0.65),
+    rgba(255, 90, 0, 0.55)
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  z-index: 1050;
+  transition: all 0.4s ease;
+}
+
+/* ===================================================== */
+/* ================= HAMBURGER ANIMADO ================= */
+/* ===================================================== */
+
+.hamburger {
+  width: 28px;
+  height: 22px;
+  position: relative;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hamburger span {
+  position: absolute;
+  height: 3px;
+  width: 100%;
+  background: white;
+  border-radius: 5px;
+  transition: 0.3s ease;
+}
+
+.hamburger span:nth-child(1) {
+  top: 0;
+}
+
+.hamburger span:nth-child(2) {
+  top: 9px;
+}
+
+.hamburger span:nth-child(3) {
+  bottom: 0;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg);
+  top: 9px;
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg);
+  bottom: 9px;
+}
+
+/* ===================================================== */
+/* ===================== USER BADGE ==================== */
+/* ===================================================== */
+
+.user-badge {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 6px 16px;
+  border-radius: 30px;
+  backdrop-filter: blur(6px);
+  transition: 0.3s ease;
+}
+
+.user-badge:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===================================================== */
+/* ================== BOTÓN LOGOUT ===================== */
+/* ===================================================== */
+
+.laika-btn-logout {
+  background: linear-gradient(45deg, #ff5a00, #ff7a2d);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.laika-btn-logout:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 20px rgba(255, 90, 0, 0.7);
+}
+
+/* ===================================================== */
+/* ===================== SIDEBAR ======================= */
+/* ===================================================== */
+
+.sidebar {
+  position: fixed;
+  top: 70px;
+  left: -260px;
+  width: 260px;
+  height: 100%;
+
+  /* 🔥 MISMO FONDO QUE NAVBAR */
+  backdrop-filter: blur(18px);
+  background: linear-gradient(
+    180deg,
+    rgba(10, 25, 60, 0.95),
+    rgba(25, 30, 80, 0.85),
+    rgba(120, 35, 90, 0.75),
+    rgba(255, 90, 0, 0.65)
+  );
+
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 4px 0 25px rgba(0, 0, 0, 0.4);
+
+  padding-top: 25px;
+  transition: all 0.4s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: white;
+  padding: 14px 25px;
+  text-decoration: none;
+  font-weight: 500;
+
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  padding-left: 35px;
+}
+
+/* Línea glow lateral */
+.sidebar a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #ff5a00, #ff8c3a);
+  transform: scaleY(0);
+  transition: 0.3s ease;
+}
+
+.sidebar a:hover::before {
+  transform: scaleY(1);
+}
+
+/* ===================================================== */
+/* ===================== CONTENT ======================= */
+/* ===================================================== */
+
+.content {
+  margin-top: 70px;
+  padding: 30px;
+  transition: 0.4s ease;
+}
+
+.sidebar.active ~ .content {
+  margin-left: 260px;
+}
+
+/* ===== TOAST MODERNO LAIKA ===== */
+.laika-toast {
+  min-width: 320px;
+  border-radius: 16px;
+  backdrop-filter: blur(18px);
+  background: linear-gradient(
+    135deg,
+    rgba(13, 43, 126, 0.95),
+    rgba(15, 61, 170, 0.85)
+  );
+  color: #ffffff;
+  box-shadow: 0 15px 40px rgba(13, 43, 126, 0.35);
+  animation: slideInFade 0.5s ease;
+}
+
+.laika-toast i {
+  color: #00e0ff;
+}
+
+/* Animación suave */
+@keyframes slideInFade {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

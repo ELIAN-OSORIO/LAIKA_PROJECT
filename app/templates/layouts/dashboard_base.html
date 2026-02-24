@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+
+    <!-- Tu CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}"
+    />
+  </head>
+
+  <body class="bg-light">
+    <!-- 🔥 NAVBAR MODERNO -->
+    <nav class="navbar laika-navbar fixed-top px-4">
+      <div class="container-fluid">
+        <!-- Hamburguesa -->
+        <button class="hamburger" id="menu-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- Usuario -->
+        <div class="ms-auto d-flex align-items-center gap-3 text-white">
+          <div class="user-badge">
+            <i class="bi bi-person-circle me-1"></i>
+            {{ session.get('user') }}
+          </div>
+
+          <form action="{{ url_for('auth.logout') }}" method="POST">
+            <button class="btn laika-btn-logout">
+              <i class="bi bi-box-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <a href="#"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+      <a href="#"><i class="bi bi-box-seam me-2"></i>Productos</a>
+      <a href="#"><i class="bi bi-people me-2"></i>Usuarios</a>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="content container-fluid py-4">
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- 🔔 TOAST DE BIENVENIDA MODERNO -->
+    {% with messages = get_flashed_messages(with_categories=true) %} {% if
+    messages %}
+    <div class="toast-container position-fixed top-0 end-0 p-4">
+      {% for category, message in messages %}
+      <div
+        id="welcomeToast"
+        class="toast align-items-center border-0 show laika-toast"
+        role="alert"
+      >
+        <div class="d-flex">
+          <div class="toast-body d-flex align-items-center gap-3">
+            <i class="bi bi-stars fs-4"></i>
+            <span class="fw-semibold">{{ message }}</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const toastEl = document.getElementById("welcomeToast");
+
+        if (toastEl) {
+          const toast = new bootstrap.Toast(toastEl, {
+            delay: 3000, // ⏱ 3 segundos
+            autohide: true,
+          });
+
+          toast.show();
+        }
+      });
+    </script>
+    {% endif %} {% endwith %}
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
+  </body>
+</html>

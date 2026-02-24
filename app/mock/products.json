@@ -1,0 +1,84 @@
+{
+  "data": [
+    {
+      "id": "ord-b7c9a1f2-3c6e-4f89-9c21-0a7d1f8e12ab",
+      "type": "order",
+      "attributes": {
+        "order_number": "ORD-2026-0001",
+        "status": "in_production",
+        "priority": "high",
+        "currency": "MXN",
+        "notes": "Reimpresión por ajuste de talla."
+      },
+      "relationships": {
+        "customer": {
+          "id": "cust-001",
+          "name": "Ciclismo Baja Team",
+          "email": "contacto@bajateam.com"
+        },
+        "created_by": {
+          "id": "usr-001",
+          "name": "Elian Osorio"
+        }
+      },
+      "order_items": [
+        {
+          "id": "item-001",
+          "product_id": "prod-32_x1_12174",
+          "sku": "32_x1_12174",
+          "size": "32",
+          "material": "FLEX",
+          "quantity": 50,
+          "unit_price": 380.5,
+          "subtotal": 19025.0,
+          "product_snapshot": {
+            "name": "Jersey Pro Team 2026",
+            "image_url": "/static/img/products/jersey_pro_2026.png",
+            "thumbnail_url": "/static/img/products/thumbs/jersey_pro_2026_thumb.png"
+          }
+        },
+        {
+          "id": "item-002",
+          "product_id": "prod-38_x1_12086",
+          "sku": "38_x1_12086",
+          "size": "38",
+          "material": "FLEX",
+          "quantity": 70,
+          "unit_price": 380.5,
+          "subtotal": 26635.0,
+          "product_snapshot": {
+            "name": "Jersey Elite Gray Edition",
+            "image_url": "/static/img/products/jersey_elite_gray.png",
+            "thumbnail_url": "/static/img/products/thumbs/jersey_elite_gray_thumb.png"
+          }
+        }
+      ],
+      "financial_summary": {
+        "total_quantity": 120,
+        "subtotal": 45660.0,
+        "tax": 140.5,
+        "total_amount": 45800.5
+      },
+      "timestamps": {
+        "created_at": "2026-02-20T14:32:10Z",
+        "updated_at": "2026-02-21T09:15:45Z",
+        "deleted_at": null
+      },
+      "metadata": {
+        "version": 1,
+        "source": "dashboard_manual_entry",
+        "ip_address": "192.168.1.25"
+      }
+    }
+  ],
+  "meta": {
+    "pagination": {
+      "current_page": 1,
+      "per_page": 10,
+      "total_records": 1,
+      "total_pages": 1
+    },
+    "generated_at": "2026-02-23T15:30:00Z",
+    "api_version": "v1"
+  }
+}

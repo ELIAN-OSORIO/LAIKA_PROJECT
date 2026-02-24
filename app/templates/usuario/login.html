@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login LAIKA</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/login.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="auth-wrapper">
+      <div class="auth-container">
+        <!-- IZQUIERDA -->
+        <div class="auth-left">
+          <div class="login-panel">
+            <div class="logo text-center mb-4">
+              <img
+                src="{{ url_for('static', filename='img/logo-laika.png') }}"
+                alt="Laika Logo"
+                class="logo-img"
+              />
+            </div>
+
+            <h4 class="text-center text-light mb-4">Bienvenido de nuevo</h4>
+
+            <form method="POST">
+              <div class="input-group mb-3">
+                <span class="input-group-text icon-box">
+                  <i class="bi bi-envelope"></i>
+                </span>
+                <input
+                  type="email"
+                  name="email"
+                  class="form-control auth-input"
+                  placeholder="Correo electrónico"
+                  required
+                />
+              </div>
+
+              <div class="input-group mb-4">
+                <span class="input-group-text icon-box">
+                  <i class="bi bi-lock"></i>
+                </span>
+                <input
+                  type="password"
+                  name="password"
+                  class="form-control auth-input"
+                  placeholder="Contraseña"
+                  required
+                />
+              </div>
+
+              <button class="btn btn-login w-100 mb-3">INICIAR SESIÓN</button>
+
+              <div class="text-center mb-3">
+                <a href="#" class="auth-link">¿Olvidaste tu contraseña?</a>
+              </div>
+
+              <hr class="divider" />
+
+              <div class="text-center">
+                <p class="text-light mb-2">¿No tienes una cuenta?</p>
+                <button class="btn btn-outline-light btn-sm">
+                  CREAR CUENTA
+                </button>
+              </div>
+
+              <p class="copyright text-center mt-4">
+                © 2026 LAIKA. Todos los derechos reservados.
+              </p>
+            </form>
+          </div>
+        </div>
+
+        <!-- DERECHA -->
+        <div class="auth-right">
+          <div class="brand-text">
+            <h1>Somos más<br />que una empresa</h1>
+
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+              enim ad minim veniam.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

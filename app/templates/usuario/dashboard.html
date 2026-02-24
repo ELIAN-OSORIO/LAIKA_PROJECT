@@ -1,0 +1,85 @@
+{% extends "layouts/dashboard_base.html" %} {% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="fw-bold mb-1">Dashboard</h2>
+    <p class="text-muted mb-0">Gestión general de órdenes</p>
+  </div>
+
+  <button class="btn btn-primary shadow-sm">
+    <i class="bi bi-plus-lg me-1"></i> Nueva Orden
+  </button>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="bg-light">
+          <tr>
+            <th class="px-4 py-3">Orden</th>
+            <th>Producto</th>
+            <th>SKU</th>
+            <th>Talla</th>
+            <th>Material</th>
+            <th>Cantidad</th>
+            <th class="text-end px-4">Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% if products %} {% for product in products %}
+          <tr>
+            <td class="px-4 fw-semibold">{{ product.order_number }}</td>
+
+            <td>
+              <div class="d-flex align-items-center gap-3">
+                <div
+                  class="rounded-3 overflow-hidden shadow-sm"
+                  style="width: 60px; height: 60px"
+                >
+                  <img
+                    src="{{ product.image }}"
+                    alt="Producto"
+                    class="w-100 h-100"
+                    style="object-fit: cover"
+                  />
+                </div>
+              </div>
+            </td>
+
+            <td>{{ product.sku }}</td>
+
+            <td>
+              <span class="badge bg-secondary-subtle text-dark">
+                {{ product.size }}
+              </span>
+            </td>
+
+            <td>{{ product.material }}</td>
+
+            <td class="fw-semibold">{{ product.quantity }}</td>
+
+            <td class="text-end px-4">
+              <button class="btn btn-sm btn-outline-secondary me-2">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-primary">
+                <i class="bi bi-pencil"></i>
+              </button>
+            </td>
+          </tr>
+          {% endfor %} {% else %}
+          <tr>
+            <td colspan="7" class="text-center py-5 text-muted">
+              No hay órdenes registradas aún.
+            </td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

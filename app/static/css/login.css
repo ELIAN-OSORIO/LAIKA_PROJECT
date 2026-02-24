@@ -1,0 +1,199 @@
+/* ===== FONDO GLOBAL ===== */
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255, 84, 0, 0.25), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(43, 187, 216, 0.2), transparent 40%),
+        linear-gradient(135deg, #060c1f 0%, #0c1f3f 40%, #ff5400 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+
+.auth-wrapper {
+    width: 95%;
+    max-width: 1400px;
+    height: 90vh;
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+}
+
+.auth-container {
+    display: flex;
+    height: 100%;
+}
+
+
+/* ===== LADO IZQUIERDO ===== */
+
+.auth-left {
+    width: 50%;
+    background: linear-gradient(180deg, #0b1f3a, #091427);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ===== TARJETA LOGIN ===== */
+
+.login-panel {
+    margin-top: -20px;
+    width: 420px;
+    padding: 40px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+
+/* ===== LOGO ===== */
+
+.logo-img {
+    width: 200px;
+    animation: floatRocket 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(43, 187, 216, 0.35));
+}
+
+@keyframes floatRocket {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.brand {
+    color: #ff6a00;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+
+/* ===== INPUTS ===== */
+
+.icon-box {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-right: none;
+    color: white;
+}
+
+.auth-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-left: none;
+    color: white;
+    backdrop-filter: blur(6px);
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.auth-input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+    transition: color 0.3s ease;
+}
+
+.auth-input:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.auth-input:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #2BBBD8;
+    /* Azul del propulsor */
+    box-shadow:
+        0 0 0 1px rgba(43, 187, 216, 0.4),
+        0 0 18px rgba(43, 187, 216, 0.35);
+    color: white;
+}
+
+
+/* ===== BOTÓN ===== */
+
+.btn-login {
+    background: linear-gradient(90deg, #FF5400, #FF7A00);
+    border: none;
+    padding: 12px;
+    font-weight: bold;
+    color: white;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 25px rgba(255, 84, 0, 0.5);
+}
+
+.btn-login:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(255, 84, 0, 0.8);
+}
+
+
+/* ===== LINKS ===== */
+
+.auth-link {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+}
+
+.auth-link:hover {
+    color: white;
+}
+
+.divider {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+
+/* ===== TEXTO DERECHO ===== */
+
+.auth-right {
+    width: 50%;
+    padding: 80px;
+    background: linear-gradient(135deg,
+            rgba(255, 106, 0, 0.9),
+            rgba(255, 46, 99, 0.9));
+    display: flex;
+    align-items: center;
+}
+
+.brand-text {
+    color: white;
+    max-width: 520px;
+}
+
+.brand-text h1 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 24px;
+}
+
+.brand-text p {
+    font-size: 18px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+
+/* ===== FOOTER ===== */
+
+.copyright {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
