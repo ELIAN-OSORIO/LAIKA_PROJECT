@@ -23,6 +23,8 @@
             <th>Talla</th>
             <th>Material</th>
             <th>Cantidad</th>
+            <th>Corte</th>
+            <th>Impresión</th>
             <th class="text-end px-4">Acciones</th>
           </tr>
         </thead>
@@ -32,6 +34,7 @@
           <tr>
             <td class="px-4 fw-semibold">{{ product.order_number }}</td>
 
+            <!-- Producto (Imagen) -->
             <td>
               <div class="d-flex align-items-center gap-3">
                 <div
@@ -60,6 +63,36 @@
 
             <td class="fw-semibold">{{ product.quantity }}</td>
 
+            <!-- CORTE -->
+            <td>
+              {% if product.workflow and product.workflow.cutting.status ==
+              "completed" %}
+              <span class="status-badge completed">
+                <i class="bi bi-check-lg"></i>
+                Completado
+              </span>
+              {% else %}
+              <span class="status-badge pending">
+                <i class="bi bi-clock"></i>
+                Pendiente
+              </span>
+              {% endif %}
+            </td>
+
+            <!-- IMPRESIÓN -->
+            <td>
+              {% if product.workflow and product.workflow.printing.status ==
+              "completed" %}
+              <span class="badge bg-success">✔</span>
+              {% else %}
+              <span class="status-badge pending">
+                <i class="bi bi-clock"></i>
+                Pendiente
+              </span>
+              {% endif %}
+            </td>
+
+            <!-- ACCIONES -->
             <td class="text-end px-4">
               <button class="btn btn-sm btn-outline-secondary me-2">
                 <i class="bi bi-eye"></i>
@@ -71,7 +104,7 @@
           </tr>
           {% endfor %} {% else %}
           <tr>
-            <td colspan="7" class="text-center py-5 text-muted">
+            <td colspan="9" class="text-center py-5 text-muted">
               No hay órdenes registradas aún.
             </td>
           </tr>
@@ -81,5 +114,36 @@
     </div>
   </div>
 </div>
+
+<input
+  type="text"
+  id="scanner-input"
+  autofocus
+  style="opacity: 0; position: absolute; pointer-events: none"
+/>
+
+<script>
+  const input = document.getElementById("scanner-input");
+
+  input.addEventListener("change", function () {
+    fetch("/scan/cutting", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: "code=" + input.value,
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.status === "ok") {
+          location.reload();
+        } else {
+          alert("Código no válido");
+        }
+      });
+
+    input.value = "";
+  });
+</script>
 
 {% endblock %}

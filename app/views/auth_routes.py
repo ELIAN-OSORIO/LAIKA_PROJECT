@@ -49,15 +49,14 @@ def logout():
 @login_required
 def dashboard():
     products = order_service.get_all_items()
+    print(products) #
     return render_template("usuario/dashboard.html", products=products)
 
 
 @auth_bp.route("/scan/cutting", methods=["POST"])
 @login_required
 def scan_cutting():
-    scanned_code = request.form.get("code")
-
-    order_service = OrderService()
+    scanned_code = request.form.get("code", "").strip()
     success = order_service.mark_cutting_completed(scanned_code)
 
     if success:

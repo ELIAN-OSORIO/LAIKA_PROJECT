@@ -5,13 +5,13 @@
       "type": "order",
       "attributes": {
         "order_number": "ORD-2026-0002",
-        "status": "in_production",
+        "status": "pending",
         "priority": "high"
       },
       "workflow": {
         "cutting": {
-          "status": "pending",
-          "completed_at": null
+          "status": "completed",
+          "completed_at": "2026-02-25T20:33:50.028556"
         },
         "printing": {
           "status": "pending",
@@ -26,7 +26,7 @@
           "material": "Algodon",
           "quantity": 40,
           "product_snapshot": {
-            "name": "Camisa Blanca Clásica",
+            "name": "Camisa Blanca Cl\u00e1sica",
             "thumbnail_url": "/static/img/products/Screenshot_23-2-2026_16931_.jpeg"
           }
         },
@@ -37,8 +37,136 @@
           "material": "Denim",
           "quantity": 25,
           "product_snapshot": {
-            "name": "Pantalón Denim Azul",
+            "name": "Pantal\u00f3n Denim Azul",
             "thumbnail_url": "/static/img/products/Screenshot_23-2-2026_16917_.jpeg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ORD-2026-0003",
+      "type": "order",
+      "attributes": {
+        "order_number": "ORD-2026-0003",
+        "status": "pending",
+        "priority": "medium"
+      },
+      "workflow": {
+        "cutting": {
+          "status": "pending",
+          "completed_at": null
+        },
+        "printing": {
+          "status": "pending",
+          "completed_at": null
+        }
+      },
+      "order_items": [
+        {
+          "id": "item-002",
+          "sku": "HOODIE-002",
+          "size": "L",
+          "material": "Algodon Premium",
+          "quantity": 30,
+          "product_snapshot": {
+            "name": "Sudadera Negra",
+            "thumbnail_url": "/static/img/products/hoodie_black.jpeg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ORD-2026-0004",
+      "type": "order",
+      "attributes": {
+        "order_number": "ORD-2026-0004",
+        "status": "pending",
+        "priority": "low"
+      },
+      "workflow": {
+        "cutting": {
+          "status": "pending",
+          "completed_at": null
+        },
+        "printing": {
+          "status": "pending",
+          "completed_at": null
+        }
+      },
+      "order_items": [
+        {
+          "id": "item-003",
+          "sku": "CAP-001",
+          "size": "Unitalla",
+          "material": "Poliester",
+          "quantity": 100,
+          "product_snapshot": {
+            "name": "Gorra Deportiva Azul",
+            "thumbnail_url": "/static/img/products/cap_blue.jpeg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ORD-2026-0005",
+      "type": "order",
+      "attributes": {
+        "order_number": "ORD-2026-0005",
+        "status": "pending",
+        "priority": "high"
+      },
+      "workflow": {
+        "cutting": {
+          "status": "pending",
+          "completed_at": null
+        },
+        "printing": {
+          "status": "pending",
+          "completed_at": null
+        }
+      },
+      "order_items": [
+        {
+          "id": "item-004",
+          "sku": "SHIRT-003",
+          "size": "S",
+          "material": "Algodon",
+          "quantity": 60,
+          "product_snapshot": {
+            "name": "Playera Roja B\u00e1sica",
+            "thumbnail_url": "/static/img/products/Screenshot_25-2-2026_123931_.jpeg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ORD-2026-0006",
+      "type": "order",
+      "attributes": {
+        "order_number": "ORD-2026-0006",
+        "status": "pending",
+        "priority": "medium"
+      },
+      "workflow": {
+        "cutting": {
+          "status": "pending",
+          "completed_at": null
+        },
+        "printing": {
+          "status": "pending",
+          "completed_at": null
+        }
+      },
+      "order_items": [
+        {
+          "id": "item-005",
+          "sku": "JACKET-001",
+          "size": "XL",
+          "material": "Softshell",
+          "quantity": 15,
+          "product_snapshot": {
+            "name": "Chamarra Softshell Negra",
+            "thumbnail_url": "/static/img/products/Screenshot_25-2-2026_12419_.jpeg"
           }
         }
       ]
